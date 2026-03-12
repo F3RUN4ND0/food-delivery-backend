@@ -1,0 +1,90 @@
+"Initial commit: setup backend structure for food delivery API"
+food-delivery-backend/
+├── config/
+│   ├── db.js              # Configuración de MongoDB
+│   └── seed.js            # Script para poblar DB con datos de ejemplo
+│
+├── controllers/
+│   └── dishController.js  # Lógica de negocio (CRUD completo)
+│
+├── models/
+│   └── Dish.js           # Modelo Mongoose con validaciones
+│
+├── routes/
+│   └── dishRoutes.js     # Definición de endpoints
+│
+├── .env.example          # Template de variables de entorno
+├── .gitignore            # Archivos ignorados por Git
+├── index.js              # Punto de entrada principal
+├── package.json          # Dependencias y scripts
+└── README.md             # Documentación completa
+
+Modelo de Datos Completo
+javascriptDish {
+  // Campos requeridos
+  name: String (único, 3-100 chars)
+  price: Number (> 0)
+  category: Enum (Pizza, Sushi, Hamburguesa, etc.)
+  description: String (10-500 chars)
+  
+  // Campos opcionales
+  image: String (URL válida)
+  available: Boolean (default: true)
+  ingredients: [String]
+  preparationTime: Number (minutos)
+  rating: Number (0-5)
+  reviews: Number
+  
+  // Automáticos
+  createdAt: Date
+  updatedAt: Date
+}
+
+Cómo Usar
+1. Instalación:
+bashcd food-delivery-backend
+npm install
+2. Configuración:
+bashcp .env.example .env
+# Editar .env con tu MongoDB URI
+3. Poblar con datos de ejemplo:
+bashnode config/seed.js
+4. Ejecutar:
+bash# Desarrollo (con auto-restart)
+npm run dev
+
+# Producción
+npm start
+5. Probar:
+bash# Browser
+http://localhost:5000
+
+# cURL
+curl http://localhost:5000/api/dishes
+
+Ejemplo de Respuesta de la API
+json{
+  "success": true,
+  "count": 10,
+  "total": 10,
+  "page": 1,
+  "pages": 1,
+  "data": [
+    {
+      "id": "507f1f77bcf86cd799439011",
+      "name": "Pizza Margarita",
+      "price": 12.99,
+      "category": "Pizza",
+      "description": "Pizza clásica italiana...",
+      "image": "https://...",
+      "available": true,
+      "ingredients": ["masa", "tomate", "mozzarella"],
+      "preparationTime": 15,
+      "rating": 4.7,
+      "reviews": 45,
+      "formattedPrice": "$12.99",
+      "isPopular": false,
+      "createdAt": "2024-01-15T10:00:00.000Z"
+    }
+  ]
+}
